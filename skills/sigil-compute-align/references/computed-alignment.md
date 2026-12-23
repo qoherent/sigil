@@ -10,8 +10,8 @@ implementation") belongs to `sigil-align`.
 
 1. Run `sigilc --version`. If missing or failing, stop before starting any
    session or child, name the missing binary, and show the official installer:
-   - macOS or Linux: `curl -fsSL https://github.com/qoherent/sigil/releases/download/cli-v0.9.0/install.sh | sh`
-   - Windows PowerShell: `irm https://github.com/qoherent/sigil/releases/download/cli-v0.9.0/install.ps1 | iex`
+   - macOS or Linux: `curl -fsSL https://github.com/qoherent/sigil/releases/download/cli-v0.9.1/install.sh | sh`
+   - Windows PowerShell: `irm https://github.com/qoherent/sigil/releases/download/cli-v0.9.1/install.ps1 | iex`
    Run an installer only after explicit user agreement. When `sigilc` answers,
    check `sigil --version` once and report any release mismatch without
    blocking the run.

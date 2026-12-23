@@ -16,8 +16,8 @@ session, child, or store write. Hand back that `sigilc` is missing and show the
 official installer for the user's platform:
 
 ```text
-macOS or Linux: curl -fsSL https://github.com/qoherent/sigil/releases/download/cli-v0.9.0/install.sh | sh
-Windows PowerShell: irm https://github.com/qoherent/sigil/releases/download/cli-v0.9.0/install.ps1 | iex
+macOS or Linux: curl -fsSL https://github.com/qoherent/sigil/releases/download/cli-v0.9.1/install.sh | sh
+Windows PowerShell: irm https://github.com/qoherent/sigil/releases/download/cli-v0.9.1/install.ps1 | iex
 ```
 
 Run the installer only after the user explicitly agrees, and only once. Judge

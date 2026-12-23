@@ -141,9 +141,10 @@ pub mod replay {
     use serde_json::Value;
     use std::{collections::BTreeMap, path::Path};
 
-    /// The core version the recording was made with. The Rust core has its own
-    /// version, so cases marked `fieldsOnly` are compared with this swapped out.
+    /// The core and CLI versions the recording was made with. Cases carrying
+    /// them are compared with the current crate versions swapped in.
     const RECORDED_CORE_VERSION: &str = "0.8.0";
+    const RECORDED_CLI_VERSION: &str = "0.9.0";
 
     #[derive(Debug, Deserialize)]
     #[serde(rename_all = "camelCase")]
@@ -271,7 +272,10 @@ pub mod replay {
         let mut expected_out = sub(case.stdout.as_deref().unwrap_or(""));
         let expected_err = sub(&case.stderr);
         if case.fields_only {
-            expected_out = swap_core_version(&expected_out);
+            expected_out = swap_versions(&expected_out);
+        } else if case.argv == ["--version"] && expected_out == format!("{RECORDED_CLI_VERSION}\n")
+        {
+            expected_out = format!("{}\n", env!("CARGO_PKG_VERSION"));
         }
         if case.engine_text {
             if let Some(difference) = engine_text_difference(&ran.stdout, &expected_out) {
@@ -298,8 +302,9 @@ pub mod replay {
         problems
     }
 
-    fn swap_core_version(text: &str) -> String {
+    fn swap_versions(text: &str) -> String {
         let core = sigil_core::language::CORE_VERSION;
+        let cli = env!("CARGO_PKG_VERSION");
         text.replace(
             &format!("\"coreVersion\":\"{RECORDED_CORE_VERSION}\""),
             &format!("\"coreVersion\":\"{core}\""),
@@ -311,6 +316,18 @@ pub mod replay {
         .replace(
             &format!("Core: {RECORDED_CORE_VERSION}"),
             &format!("Core: {core}"),
+        )
+        .replace(
+            &format!("\"cliVersion\":\"{RECORDED_CLI_VERSION}\""),
+            &format!("\"cliVersion\":\"{cli}\""),
+        )
+        .replace(
+            &format!("\"cliVersion\": \"{RECORDED_CLI_VERSION}\""),
+            &format!("\"cliVersion\": \"{cli}\""),
+        )
+        .replace(
+            &format!("CLI: {RECORDED_CLI_VERSION}"),
+            &format!("CLI: {cli}"),
         )
     }
 

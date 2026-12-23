@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.9.1
+
+- `sigil init` now seeds `tools.sigilc.implementation` in `.sigil/config.json` from detected top-level source directories (falling back to `{}`) so `sigilc align` works out of the box (#125).
+- `sigilc prepare` and `sigilc align prepare` now emit a compact, self-contained `prompt.md` with inline compiled guidance, deduplicated per-component Facets and human-readable `qualifiedLabel` claims, zero 64-character hex IDs, per-file relevance ordering, and `--file`, `--components`, and `--refusals` options. `sigilc align prepare` drops its duplicated multi-megabyte `request.json` while keeping `binding.json` intact for `align ingest` (#129).
+- Added deterministic `sigilc session start|step|commit|status` orchestration for private-store seeding, unread queue discovery, bounded re-asks, SHA-256 identity verification, and atomic per-file write-back without launching any model (#126).
+- Decoupled all seven foundation skills (`requiredSkills: []`, no cross-skill `../` links) so leaf interpreters read only `prompt.md` and write `.egg` rows without loading `sigil-understand` or `sigil-egglog` (#126).
+
 ## 0.9.0
 
 ### Rust tools replace the TypeScript ones
