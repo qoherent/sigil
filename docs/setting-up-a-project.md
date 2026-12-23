@@ -8,11 +8,19 @@ contract and native commands, see [quickstart](quickstart.md).
 
 Run `sigil init . --name my-project` at the intended root. It creates missing
 `.sigil/config.json` and `.sigil/glossary.json` without overwriting existing files.
-Configuration declares the language version, workspace and authored source
-patterns. That language version is distinct from both executable versions.
+Configuration declares the language version, workspace, authored source
+patterns, and starter `tools.sigilc.implementation` settings. That language
+version is distinct from both executable versions.
 No model provider configuration is required.
 
-Review `files.exclude`, especially in large repositories. For example:
+`sigil init` populates `tools.sigilc.implementation` using any repeated
+`--impl-dir <dir>` flags when given. Otherwise it checks for existing top-level
+source directories (`src`, `packages`, `lib`, `app`, `crates`, `cmd`,
+`internal`, `pkg`) and records any non-symlink directories it finds in `dirs`,
+falling back to `{}` when none are present.
+
+Review `files.exclude` and `tools.sigilc.implementation`, especially in large
+repositories. For example, in a repository with a `src/` directory:
 
 ```json
 {
@@ -20,9 +28,15 @@ Review `files.exclude`, especially in large repositories. For example:
   "workspace": { "name": "my-project", "members": [] },
   "files": {
     "include": ["**/*.sigil"],
-    "exclude": [".git/**", "node_modules/**", "build/**", "vendor/**"]
+    "exclude": [".git/**", ".deno/**", "node_modules/**", "build/**", "coverage/**"]
   },
-  "tools": {}
+  "tools": {
+    "sigilc": {
+      "implementation": {
+        "dirs": ["src"]
+      }
+    }
+  }
 }
 ```
 
@@ -51,7 +65,10 @@ semantic correspondence.
 
 ## Implementation selection and stored readings
 
-Commit the selected code and design roots in `.sigil/config.json`:
+`sigil init` seeds `tools.sigilc.implementation` so `sigilc align prepare` and
+`sigilc align check` can run right away. Pass `--impl-dir <dir>` to choose
+explicit implementation directories at initialization, or refine the committed
+code and design roots in `.sigil/config.json`:
 
 ```json
 { "tools": { "sigilc": { "implementation": {

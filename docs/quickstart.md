@@ -35,10 +35,12 @@ Install the Sigil skills for your coding agent by following its
 [install guide](install/README.md). They install through the agent's own plugin
 system and need no `sigil` binary.
 
-Review `.sigil/config.json` and its authored-source include/exclude patterns.
-Keep `.sigil/worlds/` ignored: it is disposable generated native state. Native
-Implementation selection is separate from language configuration; exclude vendor,
-build and operational files from that comparison as appropriate.
+Review `.sigil/config.json`, its authored-source include/exclude patterns, and
+the starter `tools.sigilc.implementation` selection (use `--impl-dir <dir>` on
+`sigil init` to set implementation directories explicitly). Keep `.sigil/worlds/`
+ignored: it is disposable generated native state. Native Implementation
+selection is separate from language configuration; exclude vendor, build and
+operational files from that comparison as appropriate.
 
 ## 3. Author and inspect a boundary
 

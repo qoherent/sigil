@@ -37,8 +37,9 @@ Commands:
 
 - `sigil --help` reports top-level help, while `--help` after any recognized
   command reports help scoped to that command;
-- `sigil init [path]` creates a config and, when absent, an empty
-  glossary; it never overwrites either file;
+- `sigil init [path]` creates a config (seeding `tools.sigilc.implementation`
+  from `--impl-dir`, detected top-level source directories, or `{}`) and, when
+  absent, an empty glossary; it never overwrites either file;
 - `sigil version [path]` reports the CLI, core and configured language versions;
 - `sigil parse <path>` returns one source document with a source range for each
   of its parts;

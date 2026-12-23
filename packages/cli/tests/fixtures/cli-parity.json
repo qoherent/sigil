@@ -3444,10 +3444,10 @@
     ],
     "cwd": ".",
     "exitCode": 0,
-    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/project\",\"configPath\":\"<ROOT>/project/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"project\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"project\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{}},\"diagnostics\":[]}\n",
+    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/project\",\"configPath\":\"<ROOT>/project/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"project\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"project\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{\"sigilc\":{\"implementation\":{}}}},\"diagnostics\":[]}\n",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3467,7 +3467,7 @@
     "stdout": "Created <ROOT>/project/.sigil/config.json\nWorkspace project on Sigil 0.9.0\n",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3487,10 +3487,10 @@
     ],
     "cwd": ".",
     "exitCode": 0,
-    "stdout": "{\n  \"command\": \"init\",\n  \"workspaceRoot\": \"<ROOT>/project\",\n  \"configPath\": \"<ROOT>/project/.sigil/config.json\",\n  \"sigilVersion\": \"0.9.0\",\n  \"workspaceName\": \"project\",\n  \"config\": {\n    \"sigilVersion\": \"0.9.0\",\n    \"workspace\": {\n      \"name\": \"project\",\n      \"members\": []\n    },\n    \"files\": {\n      \"include\": [\n        \"**/*.sigil\"\n      ],\n      \"exclude\": [\n        \".git/**\",\n        \".deno/**\",\n        \"node_modules/**\",\n        \"build/**\",\n        \"coverage/**\"\n      ]\n    },\n    \"tools\": {}\n  },\n  \"diagnostics\": []\n}\n",
+    "stdout": "{\n  \"command\": \"init\",\n  \"workspaceRoot\": \"<ROOT>/project\",\n  \"configPath\": \"<ROOT>/project/.sigil/config.json\",\n  \"sigilVersion\": \"0.9.0\",\n  \"workspaceName\": \"project\",\n  \"config\": {\n    \"sigilVersion\": \"0.9.0\",\n    \"workspace\": {\n      \"name\": \"project\",\n      \"members\": []\n    },\n    \"files\": {\n      \"include\": [\n        \"**/*.sigil\"\n      ],\n      \"exclude\": [\n        \".git/**\",\n        \".deno/**\",\n        \"node_modules/**\",\n        \"build/**\",\n        \"coverage/**\"\n      ]\n    },\n    \"tools\": {\n      \"sigilc\": {\n        \"implementation\": {}\n      }\n    }\n  },\n  \"diagnostics\": []\n}\n",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3511,7 +3511,7 @@
     "stdout": "",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3532,10 +3532,10 @@
     ],
     "cwd": ".",
     "exitCode": 0,
-    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/project\",\"configPath\":\"<ROOT>/project/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"example\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"example\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{}},\"diagnostics\":[]}\n",
+    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/project\",\"configPath\":\"<ROOT>/project/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"example\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"example\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{\"sigilc\":{\"implementation\":{}}}},\"diagnostics\":[]}\n",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"example\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"example\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3557,7 +3557,7 @@
     "stdout": "Created <ROOT>/project/.sigil/config.json\nWorkspace example on Sigil 0.9.0\n",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"example\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"example\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3584,10 +3584,10 @@
     ],
     "cwd": ".",
     "exitCode": 0,
-    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/project\",\"configPath\":\"<ROOT>/project/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"project\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"project\",\"members\":[]},\"files\":{\"include\":[\"docs/**/*.sigil\",\"design/**/*.sigil\"],\"exclude\":[\"vendor/**\",\"tmp/**\"]},\"tools\":{}},\"diagnostics\":[]}\n",
+    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/project\",\"configPath\":\"<ROOT>/project/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"project\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"project\",\"members\":[]},\"files\":{\"include\":[\"docs/**/*.sigil\",\"design/**/*.sigil\"],\"exclude\":[\"vendor/**\",\"tmp/**\"]},\"tools\":{\"sigilc\":{\"implementation\":{}}}},\"diagnostics\":[]}\n",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"docs/**/*.sigil\",\n      \"design/**/*.sigil\"\n    ],\n    \"exclude\": [\n      \"vendor/**\",\n      \"tmp/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"docs/**/*.sigil\",\n      \"design/**/*.sigil\"\n    ],\n    \"exclude\": [\n      \"vendor/**\",\n      \"tmp/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3618,7 +3618,7 @@
     "stdout": "",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"multi\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"docs/**/*.sigil\",\n      \"design/**/*.sigil\"\n    ],\n    \"exclude\": [\n      \"vendor/**\",\n      \"tmp/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"multi\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"docs/**/*.sigil\",\n      \"design/**/*.sigil\"\n    ],\n    \"exclude\": [\n      \"vendor/**\",\n      \"tmp/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3641,7 +3641,7 @@
     "stdout": "",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \"vendor/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \"vendor/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3660,10 +3660,10 @@
     ],
     "cwd": ".",
     "exitCode": 0,
-    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/sample-project\",\"configPath\":\"<ROOT>/sample-project/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"sample-project\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"sample-project\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{}},\"diagnostics\":[]}\n",
+    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/sample-project\",\"configPath\":\"<ROOT>/sample-project/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"sample-project\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"sample-project\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{\"sigilc\":{\"implementation\":{}}}},\"diagnostics\":[]}\n",
     "stderr": "",
     "filesAfter": {
-      "sample-project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"sample-project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "sample-project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"sample-project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "sample-project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3683,7 +3683,7 @@
     "stdout": "Created sample-project/.sigil/config.json\nWorkspace sample-project on Sigil 0.9.0\n",
     "stderr": "",
     "filesAfter": {
-      "sample-project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"sample-project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "sample-project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"sample-project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "sample-project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3701,10 +3701,10 @@
     ],
     "cwd": "sample-project",
     "exitCode": 0,
-    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\".\",\"configPath\":\".sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"sample-project\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"sample-project\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{}},\"diagnostics\":[]}\n",
+    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\".\",\"configPath\":\".sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"sample-project\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"sample-project\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{\"sigilc\":{\"implementation\":{}}}},\"diagnostics\":[]}\n",
     "stderr": "",
     "filesAfter": {
-      "sample-project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"sample-project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "sample-project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"sample-project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "sample-project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3723,7 +3723,7 @@
     "stdout": "Created .sigil/config.json\nWorkspace sample-project on Sigil 0.9.0\n",
     "stderr": "",
     "filesAfter": {
-      "sample-project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"sample-project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "sample-project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"sample-project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "sample-project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3739,10 +3739,10 @@
     ],
     "cwd": ".",
     "exitCode": 0,
-    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/new/deep\",\"configPath\":\"<ROOT>/new/deep/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"deep\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"deep\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{}},\"diagnostics\":[]}\n",
+    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/new/deep\",\"configPath\":\"<ROOT>/new/deep/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"deep\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"deep\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{\"sigilc\":{\"implementation\":{}}}},\"diagnostics\":[]}\n",
     "stderr": "",
     "filesAfter": {
-      "new/deep/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"deep\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "new/deep/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"deep\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "new/deep/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3759,7 +3759,7 @@
     "stdout": "Created new/deep/.sigil/config.json\nWorkspace deep on Sigil 0.9.0\n",
     "stderr": "",
     "filesAfter": {
-      "new/deep/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"deep\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "new/deep/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"deep\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "new/deep/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n"
     }
   },
@@ -3780,10 +3780,10 @@
     ],
     "cwd": ".",
     "exitCode": 0,
-    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/project\",\"configPath\":\"<ROOT>/project/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"project\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"project\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{}},\"diagnostics\":[]}\n",
+    "stdout": "{\"command\":\"init\",\"workspaceRoot\":\"<ROOT>/project\",\"configPath\":\"<ROOT>/project/.sigil/config.json\",\"sigilVersion\":\"0.9.0\",\"workspaceName\":\"project\",\"config\":{\"sigilVersion\":\"0.9.0\",\"workspace\":{\"name\":\"project\",\"members\":[]},\"files\":{\"include\":[\"**/*.sigil\"],\"exclude\":[\".git/**\",\".deno/**\",\"node_modules/**\",\"build/**\",\"coverage/**\"]},\"tools\":{\"sigilc\":{\"implementation\":{}}}},\"diagnostics\":[]}\n",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [\n    {\n      \"term\": \"project term\",\n      \"definition\": \"Project vocabulary.\"\n    }\n  ],\n  \"contexts\": []\n}"
     }
   },
@@ -3805,7 +3805,7 @@
     "stdout": "Created <ROOT>/project/.sigil/config.json\nWorkspace project on Sigil 0.9.0\n",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"project\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [\n    {\n      \"term\": \"project term\",\n      \"definition\": \"Project vocabulary.\"\n    }\n  ],\n  \"contexts\": []\n}"
     }
   },
@@ -3938,7 +3938,7 @@
     "stdout": "",
     "stderr": "",
     "filesAfter": {
-      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"keep\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {}\n}\n",
+      "project/.sigil/config.json": "{\n  \"sigilVersion\": \"0.9.0\",\n  \"workspace\": {\n    \"name\": \"keep\",\n    \"members\": []\n  },\n  \"files\": {\n    \"include\": [\n      \"**/*.sigil\"\n    ],\n    \"exclude\": [\n      \".git/**\",\n      \".deno/**\",\n      \"node_modules/**\",\n      \"build/**\",\n      \"coverage/**\"\n    ]\n  },\n  \"tools\": {\n    \"sigilc\": {\n      \"implementation\": {}\n    }\n  }\n}\n",
       "project/.sigil/glossary.json": "{\n  \"schemaVersion\": 1,\n  \"terms\": [],\n  \"contexts\": []\n}\n",
       "project/main.sigil": "component Main {\n  goal {\n    Test Main.\n  }\n\n  interface {\n    run()\n  }\n}\n"
     }
@@ -3953,7 +3953,7 @@
     ],
     "cwd": ".",
     "exitCode": 0,
-    "stdout": "Usage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stdout": "Usage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "stderr": "",
     "filesAfter": {}
   },
@@ -3968,7 +3968,7 @@
     ],
     "cwd": ".",
     "exitCode": 0,
-    "stdout": "Usage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stdout": "Usage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "stderr": "",
     "filesAfter": {}
   },
@@ -3984,7 +3984,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: init uses its path argument and does not accept --root.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: init uses its path argument and does not accept --root.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {
@@ -3999,7 +3999,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: init accepts at most one path.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: init accepts at most one path.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {
@@ -4013,7 +4013,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: Unsupported option --bogus.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: Unsupported option --bogus.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {
@@ -4027,7 +4027,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: --name requires a value.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: --name requires a value.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {
@@ -4042,7 +4042,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: --name requires a value.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: --name requires a value.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {
@@ -4056,7 +4056,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: --include requires a value.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: --include requires a value.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {
@@ -4070,7 +4070,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: --exclude requires a value.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: --exclude requires a value.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {
@@ -4085,7 +4085,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: --format must be json, text, or markdown.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: --format must be json, text, or markdown.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {
@@ -4099,7 +4099,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: init does not accept --check.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: init does not accept --check.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {
@@ -4113,7 +4113,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: init does not accept --show-locations.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: init does not accept --show-locations.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {
@@ -7302,7 +7302,7 @@
     "cwd": ".",
     "exitCode": 2,
     "stdout": "",
-    "stderr": "Error: init accepts at most one path.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
+    "stderr": "Error: init accepts at most one path.\n\nUsage: sigil init [path] [options]\n\nOptions:\n  --name <value>    Set the workspace name\n  --include <glob>  Include a source glob; may be repeated\n  --exclude <glob>  Exclude a source glob; may be repeated\n  --impl-dir <dir>  Select an implementation directory; may be repeated\n  --format <value>  Output json, text, or markdown\n  --pretty          Pretty-print JSON output\n  --quiet           Suppress command output\n  --help            Show this help\n",
     "filesAfter": {}
   },
   {

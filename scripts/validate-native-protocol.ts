@@ -258,6 +258,79 @@ export async function validateNativeProtocol(
       d.code === "SIGIL_UNSUPPORTED_VERSION"
     ),
   );
+
+  // Freshly initialized workspaces work with sigilc align out of the box,
+  // both when top-level source directories exist and when falling back to {}.
+  const detectedRoot = join(scratch, "init-detected");
+  await Deno.mkdir(join(detectedRoot, "src"), { recursive: true });
+  await Deno.writeTextFile(
+    join(detectedRoot, "main.sigil"),
+    "component App {\n  goal {\n    Run.\n  }\n  interface {\n    Start {\n      Start the app.\n    }\n  }\n}\n",
+  );
+  await Deno.writeTextFile(
+    join(detectedRoot, "src/app.ts"),
+    "export function start() {}\n",
+  );
+  await run(language, ["init", detectedRoot]);
+  const detectedStore = join(scratch, "init-detected-store");
+  const detectedPrep = JSON.parse(
+    await run(compiler, [
+      "align",
+      "prepare",
+      "--root",
+      detectedRoot,
+      "--store",
+      detectedStore,
+      "--out",
+      join(scratch, "init-detected-prep"),
+    ]),
+  );
+  assertEquals(detectedPrep.requestedUnits, 1);
+  assertEquals(detectedPrep.selection.config.dirs, ["src"]);
+  const detectedCheck = JSON.parse(
+    await run(
+      compiler,
+      ["align", "check", "--root", detectedRoot, "--store", detectedStore],
+      1,
+    ),
+  );
+  assertEquals(detectedCheck.state, "incomplete");
+
+  const emptyInitRoot = join(scratch, "init-empty");
+  await Deno.mkdir(emptyInitRoot, { recursive: true });
+  await run(language, ["init", emptyInitRoot]);
+  await Deno.writeTextFile(
+    join(emptyInitRoot, "main.sigil"),
+    "component App {\n  goal {\n    Run.\n  }\n  interface {\n    Start {\n      Start the app.\n    }\n  }\n}\n",
+  );
+  await Deno.writeTextFile(
+    join(emptyInitRoot, "main.ts"),
+    "export function start() {}\n",
+  );
+  const emptyInitStore = join(scratch, "init-empty-store");
+  const emptyInitPrep = JSON.parse(
+    await run(compiler, [
+      "align",
+      "prepare",
+      "--root",
+      emptyInitRoot,
+      "--store",
+      emptyInitStore,
+      "--out",
+      join(scratch, "init-empty-prep"),
+    ]),
+  );
+  assertEquals(emptyInitPrep.requestedUnits, 1);
+  assertEquals(emptyInitPrep.selection.config.dirs, []);
+  const emptyInitCheck = JSON.parse(
+    await run(
+      compiler,
+      ["align", "check", "--root", emptyInitRoot, "--store", emptyInitStore],
+      1,
+    ),
+  );
+  assertEquals(emptyInitCheck.state, "incomplete");
+
   return {
     design: ["incomplete", "coherent", "loose", "disjoint"],
     implementation: ["incomplete", "closed", "converged", "drift"],

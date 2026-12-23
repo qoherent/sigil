@@ -34,10 +34,13 @@ not belong here. Unknown configuration, workspace, and file keys are rejected.
 Each `tools` value must be a namespaced JSON object; core preserves but does not
 interpret it.
 
-`sigil init` writes an empty tools object. The removed compiler's provider,
-evaluator, profile and migration configuration has no consumer or compatibility
-schema. Native sigilc accepts explicit inputs and limits on its own command line;
-model configuration and orchestration remain external.
+`sigil init` seeds `tools.sigilc.implementation` (using explicit `--impl-dir`
+directories, detected top-level source directories, or `{}` when none exist) so
+`sigilc align` works immediately on a newly initialized workspace. Omitting
+`tools` in a hand-written config still defaults to `{}`. The removed compiler's
+provider, evaluator, profile and migration configuration has no consumer or
+compatibility schema. Native sigilc accepts explicit inputs and limits on its
+own command line; model configuration and orchestration remain external.
 
 `sigilc` reads and validates its own settings under `tools.sigilc`; its
 implementation selection is documented in `packages/sigilc/README.md`.

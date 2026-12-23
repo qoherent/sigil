@@ -143,6 +143,11 @@ fn a_flag_value_that_starts_with_a_dash_is_not_a_value() {
         (&["check", "--root"], "--root requires a value."),
         (&["init", "--name", "-x"], "--name requires a value."),
         (&["init", "--include"], "--include requires a value."),
+        (
+            &["init", "--impl-dir", "-x"],
+            "--impl-dir requires a value.",
+        ),
+        (&["init", "--impl-dir"], "--impl-dir requires a value."),
         (&["check", "-"], "Unsupported option -."),
         (&["check", "-x"], "Unsupported option -x."),
     ] {
@@ -166,6 +171,7 @@ fn an_empty_flag_value_is_not_a_value() {
         (&["init", "--name", ""][..], "--name requires a value."),
         (&["init", "--include", ""], "--include requires a value."),
         (&["init", "--exclude", ""], "--exclude requires a value."),
+        (&["init", "--impl-dir", ""], "--impl-dir requires a value."),
         (&["check", "--root", ""], "--root requires a value."),
         (&["check", "--format", ""], "--format requires a value."),
     ] {
@@ -206,6 +212,10 @@ fn option_checks_run_before_positional_counts() {
         (
             &["fmt", "--exclude", "x"],
             "fmt does not accept init options.",
+        ),
+        (
+            &["check", "--impl-dir", "src"],
+            "check does not accept init options.",
         ),
         (
             &["fmt", "--show-locations"],

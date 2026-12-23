@@ -36,6 +36,7 @@ pub struct InitRequest {
     pub name: Option<String>,
     pub include: Vec<String>,
     pub exclude: Vec<String>,
+    pub impl_dirs: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -137,6 +138,31 @@ fn parse_format(value: &str) -> Option<Format> {
     }
 }
 
+/// Normalize `--impl-dir` entries into deduplicated workspace-relative POSIX
+/// directory paths matching `sigilc`'s normalized path contract.
+fn normalize_impl_dirs(raw: &[String]) -> Result<Vec<String>, String> {
+    let mut normalized = Vec::new();
+    for entry in raw {
+        let mut dir = entry.as_str();
+        while let Some(stripped) = dir.strip_prefix("./") {
+            dir = stripped;
+        }
+        dir = dir.trim_end_matches('/');
+        if dir.is_empty()
+            || dir.contains(['\\', ':', '\0'])
+            || dir.split('/').any(|part| matches!(part, "" | "." | ".."))
+        {
+            return Err(format!(
+                "--impl-dir must be a workspace-relative directory path: {entry:?}."
+            ));
+        }
+        if !normalized.iter().any(|existing| existing == dir) {
+            normalized.push(dir.to_owned());
+        }
+    }
+    Ok(normalized)
+}
+
 /// Parse the arguments after the program name.
 pub fn parse(argv: &[String]) -> Parsed {
     match argv.first().map(String::as_str) {
@@ -177,6 +203,7 @@ fn parse_command(name: &str, topic: Topic, rest: &[String]) -> Parsed {
     let mut init_name: Option<String> = None;
     let mut include: Vec<String> = Vec::new();
     let mut exclude: Vec<String> = Vec::new();
+    let mut impl_dirs: Vec<String> = Vec::new();
 
     let mut index = 0;
     while index < rest.len() {
@@ -217,6 +244,10 @@ fn parse_command(name: &str, topic: Topic, rest: &[String]) -> Parsed {
                 Ok(value) => exclude.push(value),
                 Err(error) => return error,
             },
+            "--impl-dir" => match take(arg) {
+                Ok(value) => impl_dirs.push(value),
+                Err(error) => return error,
+            },
             _ if arg.starts_with('-') => {
                 return usage(format!("Unsupported option {arg}."), topic);
             }
@@ -228,7 +259,12 @@ fn parse_command(name: &str, topic: Topic, rest: &[String]) -> Parsed {
     if topic != Topic::Fmt && check {
         return usage(format!("{name} does not accept --check."), topic);
     }
-    if topic != Topic::Init && (init_name.is_some() || !include.is_empty() || !exclude.is_empty()) {
+    if topic != Topic::Init
+        && (init_name.is_some()
+            || !include.is_empty()
+            || !exclude.is_empty()
+            || !impl_dirs.is_empty())
+    {
         return usage(format!("{name} does not accept init options."), topic);
     }
     if topic != Topic::Check && show_locations {
@@ -250,6 +286,10 @@ fn parse_command(name: &str, topic: Topic, rest: &[String]) -> Parsed {
                     topic,
                 );
             }
+            let impl_dirs = match normalize_impl_dirs(&impl_dirs) {
+                Ok(dirs) => dirs,
+                Err(message) => return usage(message, topic),
+            };
             match at_most_one(&positional, "init accepts at most one path.".into()) {
                 Ok(path) => Parsed::Run(Request::Init(InitRequest {
                     global,
@@ -257,6 +297,7 @@ fn parse_command(name: &str, topic: Topic, rest: &[String]) -> Parsed {
                     name: init_name,
                     include,
                     exclude,
+                    impl_dirs,
                 })),
                 Err(error) => error,
             }
@@ -340,6 +381,7 @@ Options:
   --name <value>    Set the workspace name
   --include <glob>  Include a source glob; may be repeated
   --exclude <glob>  Exclude a source glob; may be repeated
+  --impl-dir <dir>  Select an implementation directory; may be repeated
   --format <value>  Output json, text, or markdown
   --pretty          Pretty-print JSON output
   --quiet           Suppress command output
