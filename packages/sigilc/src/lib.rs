@@ -4,6 +4,7 @@ pub mod claims;
 pub mod cli;
 pub use sigil_core::language;
 pub mod scope;
+pub mod session;
 pub mod sources;
 pub mod store;
 pub mod structure;
