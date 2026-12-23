@@ -1,5 +1,6 @@
 @docs/spec/sigil-config.sigil from SpecWorkspaceConfig import {
   language version,
+  tool settings,
   workspace config,
   workspace discovery,
   workspace root,
@@ -54,9 +55,12 @@ component SigilCli {
   }
 
   interface {
-    SigilCli provides the *init command*, which writes a new workspace config,
-    keeps an existing workspace glossary, and refuses to overwrite a workspace
-    config.
+    SigilCli provides the *init command*, which writes a new workspace config
+    with default sigilc implementation selection in its tool settings, keeps an
+    existing workspace glossary, and refuses to overwrite a workspace config.
+    The implementation selection uses explicit implementation directory options
+    when given, otherwise detected top-level source directories, and falls back
+    to an empty implementation object when none exist.
 
     SigilCli provides the *version command*, which reports the CLI version, the
     core version and the language version of the workspace.
@@ -101,5 +105,10 @@ component SigilCli {
   decisions {
     SigilCli keeps no language logic, so that every command and the language
     server read a Sigil workspace the way sigilc does.
+
+    The init command writes a starter sigilc implementation block in tool
+    settings so a newly initialized workspace works with sigilc align
+    immediately, while every other sigil command leaves tool settings
+    uninterpreted.
   }
 }

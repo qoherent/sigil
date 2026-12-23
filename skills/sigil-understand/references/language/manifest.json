@@ -32,8 +32,8 @@
     {
       "source": "docs/spec/sigil-config.md",
       "output": "sigil-config.md",
-      "sourceSha256": "559bd6360a98f1269083dc5f5b9fadc083609fb439b0ed0aec053d6721ef5552",
-      "outputSha256": "559bd6360a98f1269083dc5f5b9fadc083609fb439b0ed0aec053d6721ef5552"
+      "sourceSha256": "28d3556122d6b1d2b77b0aa98077694769bf60f50c31fcd455d7548fb88cbbb2",
+      "outputSha256": "28d3556122d6b1d2b77b0aa98077694769bf60f50c31fcd455d7548fb88cbbb2"
     },
     {
       "source": "docs/spec/sigil-config.schema.json",

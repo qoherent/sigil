@@ -46,9 +46,41 @@ struct FilesView {
     exclude: Vec<String>,
 }
 
-/// An empty JSON object.
+/// Well-known top-level implementation directories, checked in order when
+/// `--impl-dir` is not supplied.
+const DETECTED_IMPL_DIRS: &[&str] = &[
+    "src", "packages", "lib", "app", "crates", "cmd", "internal", "pkg",
+];
+
+/// Tool settings `init` writes, seeding `tools.sigilc.implementation` so
+/// `sigilc align` works on a fresh workspace without manual editing.
 #[derive(Debug, Serialize)]
-struct ToolsView {}
+struct ToolsView {
+    sigilc: SigilcToolView,
+}
+
+#[derive(Debug, Serialize)]
+struct SigilcToolView {
+    implementation: ImplementationView,
+}
+
+#[derive(Debug, Serialize)]
+struct ImplementationView {
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    dirs: Vec<String>,
+}
+
+/// Top-level non-symlink source directories present in `target`, in
+/// `DETECTED_IMPL_DIRS` order.
+fn detect_impl_dirs(target: &Path) -> Vec<String> {
+    DETECTED_IMPL_DIRS
+        .iter()
+        .filter(|dir| {
+            fs::symlink_metadata(target.join(dir)).is_ok_and(|meta| meta.file_type().is_dir())
+        })
+        .map(|dir| (*dir).to_owned())
+        .collect()
+}
 
 /// The JSON `init` prints.
 #[derive(Debug, Serialize)]
@@ -181,7 +213,17 @@ pub fn run(request: &InitRequest, ctx: &Context) -> Output {
                 request.exclude.clone()
             },
         },
-        tools: ToolsView {},
+        tools: ToolsView {
+            sigilc: SigilcToolView {
+                implementation: ImplementationView {
+                    dirs: if request.impl_dirs.is_empty() {
+                        detect_impl_dirs(&target)
+                    } else {
+                        request.impl_dirs.clone()
+                    },
+                },
+            },
+        },
     };
     let config_text = pretty_file(&config)?;
     let glossary_text = pretty_file(&empty_glossary())?;

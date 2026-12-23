@@ -36,7 +36,11 @@ const DEFAULT_CONFIG: &str = r#"{
       "coverage/**"
     ]
   },
-  "tools": {}
+  "tools": {
+    "sigilc": {
+      "implementation": {}
+    }
+  }
 }
 "#;
 
@@ -380,5 +384,85 @@ fn a_failed_write_is_a_runtime_failure_with_nothing_on_standard_output() {
         "{}",
         ran.stderr
     );
+    assert!(temp.files().is_empty());
+}
+
+#[test]
+fn init_detects_top_level_source_dirs_and_ignores_files_and_symlinks() {
+    let temp = project();
+    temp.mkdir("my-project/packages");
+    temp.mkdir("my-project/src");
+    temp.mkdir("my-project/crates");
+    temp.mkdir("my-project/docs");
+    // A regular file named `lib` is not a source directory.
+    temp.write("my-project/lib", "not a dir");
+    // A symlinked directory named `app` is ignored so sigilc never skips a
+    // configured dir symlink.
+    temp.mkdir("outside-app");
+    std::os::unix::fs::symlink(temp.path("outside-app"), temp.path("my-project/app")).unwrap();
+
+    let ran = temp.sigil(&["init", "my-project", "--format", "json"]);
+    assert_eq!(ran.code, 0, "{ran:?}");
+    let out: serde_json::Value = serde_json::from_str(&ran.stdout).unwrap();
+    let expected = serde_json::json!({
+        "sigilc": {
+            "implementation": {
+                "dirs": ["src", "packages", "crates"]
+            }
+        }
+    });
+    assert_eq!(out["config"]["tools"], expected);
+    let config: serde_json::Value =
+        serde_json::from_str(&temp.files()["my-project/.sigil/config.json"]).unwrap();
+    assert_eq!(config["tools"], expected);
+}
+
+#[test]
+fn impl_dir_overrides_detection_and_normalizes_and_deduplicates_paths() {
+    let temp = project();
+    temp.mkdir("my-project/src");
+    temp.mkdir("my-project/custom");
+    let ran = temp.sigil(&[
+        "init",
+        "my-project",
+        "--impl-dir",
+        "./custom/",
+        "--impl-dir",
+        "services/api/",
+        "--impl-dir",
+        "custom",
+        "--quiet",
+    ]);
+    assert_eq!(ran.code, 0, "{ran:?}");
+    let config: serde_json::Value =
+        serde_json::from_str(&temp.files()["my-project/.sigil/config.json"]).unwrap();
+    assert_eq!(
+        config["tools"],
+        serde_json::json!({
+            "sigilc": {
+                "implementation": {
+                    "dirs": ["custom", "services/api"]
+                }
+            }
+        })
+    );
+}
+
+#[test]
+fn invalid_impl_dir_values_are_usage_errors() {
+    let temp = project();
+    for bad in [
+        ".", "./", "/", "/abs", "../up", "a/../b", "a//b", "a\\b", "c:foo",
+    ] {
+        let ran = temp.sigil(&["init", "my-project", "--impl-dir", bad]);
+        assert_eq!(ran.code, 2, "{bad:?}: {ran:?}");
+        assert_eq!(ran.stdout, "");
+        assert!(
+            ran.stderr
+                .starts_with("Error: --impl-dir must be a workspace-relative directory path:"),
+            "{bad:?}: {}",
+            ran.stderr
+        );
+    }
     assert!(temp.files().is_empty());
 }
