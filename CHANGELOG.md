@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.9.0
+
 ### Rust tools replace the TypeScript ones
 
 - The `sigil` command line, the language server and the core they share are now
