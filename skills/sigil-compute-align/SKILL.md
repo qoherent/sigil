@@ -1,46 +1,50 @@
 ---
 name: sigil-compute-align
-description: Run a computed Sigil 0.9 implementation check with sigilc, first reading the full design, then whole code files, and hand back Closed, Converged, Drift, or Incomplete with bound findings and proposed excludes. Use for explicit computed implementation checks, sigilc align, or this skill; plain implementation review or alignment stays with sigil-align.
+description: Run a computed Sigil 0.9 implementation check with `sigilc session --mode align`, reading the full design first and then whole code files, and hand back Closed, Converged, Drift, or Incomplete with verified findings and proposed excludes. Use for explicit computed implementation checks, `sigilc align`, or this skill; plain advisory code alignment stays with `sigil-align`.
 ---
 
 # Computed implementation alignment
 
-Own the design-first `sigilc` alignment loop for an existing Sigil 0.9
-workspace. Read the [orchestration contract](references/computed-alignment.md)
-before running it; it owns selection, the shared private store, delegation,
-bounded re-asks, identity checks, write-back and hand-back.
+Run design-first computed implementation checks through
+`sigilc session --mode align`. `sigilc` owns every deterministic step across
+both phases — single private store seeding from design and implementation
+caches, full-design queue and linked check, design gate (`disjoint`/`incomplete`
+blocks code readers), deduplicated per-file `prompt.md` generation with
+relevance-ordered component contracts, bounded re-asks (up to two per target),
+six-file identity verification, and atomic write-back — while launching no
+model or worker.
 
-Confirm `sigilc` responds first, exactly as the design contract's
-"Confirm the tool first" section says: when it does not, launch no child, name
-the missing binary, hand back the official installer command, and run it only if
-the user explicitly agrees. Once `sigilc` answers, a `sigil` that reports an older
-release than these skills is named and offered the same installer, and the run
-continues whatever the answer; a `sigil` that is not found is said to be
-unconfirmed.
+Read the [orchestration contract](references/computed-alignment.md) before
+running. First confirm `sigilc --version` responds (if missing, launch no child
+and return the official installer command; check `sigil --version` once for
+release mismatch). Then require effective `tools.sigilc.implementation` in
+`.sigil/config.json` / `.sigil/local.json`; if absent, launch no child and
+return a proposed minimal JSON selection block as output only.
 
-Then require effective `tools.sigilc.implementation` in workspace/local config.
-If absent, launch no child and return a proposed selection block as output only.
-Seed one private store outside the workspace with design and implementation
-readings. Run the full-design action of
-[sigil-compute-design](../sigil-compute-design/SKILL.md) on that already seeded
-store. In this composition only, this outer loop defers the inner action's
-write-back until the whole run succeeds. Standalone design behavior is unchanged.
-A final Disjoint or Incomplete design permits no code reader: run the deterministic
-alignment check on the same store and hand back its matching Incomplete report
-with design findings.
+The session loop is:
 
-Otherwise prepare the code once and delegate one fresh isolated child per
-presented whole file. Each child loads
-[sigil-understand](../sigil-understand/SKILL.md) for design meaning and
-[sigil-egglog](../sigil-egglog/SKILL.md)'s code profile for row language; compiled
-preparation guidance is authoritative. Ingest answers serially. Re-ask only
-refused or unread files, at most twice after their first answer. Drift,
-undesigned elements and unanswered promises never trigger a re-ask.
+1. Start the session outside the workspace:
+   `sigilc session start --mode align --run <NEW_DIR> --root <WORKSPACE> [--components A,B]`
+2. While `manifest.tasks` is non-empty (first any unread design sources in
+   `phase: "design"`, then stale implementation files in `phase: "align"`),
+   delegate each task to a fresh, stateless interpreter child (`fast` / `medium`
+   tier). Give the child ONLY `task.prompt` (one self-contained `prompt.md`)
+   and `task.output` (where it writes flat `.egg` data rows). Do NOT load
+   `sigil-understand`, `sigil-egglog`, `request.json`, or `binding.json` into
+   the child.
+3. Advance with `sigilc session step --run <NEW_DIR>` (passing
+   `--failed TASK_ID=REASON` for any crashed/timed-out child). Repeat step 2
+   for any re-asks or when `phase` transitions from `design` to `align`.
+4. When `phase` is `complete` and `readyToCommit` is `true`, run
+   `sigilc session commit --run <NEW_DIR>` to atomically write back accepted
+   readings from both design and implementation stores. If `failed` is `true`,
+   do not commit and report the exact failure.
+5. Hand back the verified Implementation state (`Closed`, `Converged`, `Drift`,
+   or `Incomplete`), separate design state, matched report/context paths and
+   identities, findings, unread files, selection excludes and outside
+   components, and proposed excludes or design additions for undesigned
+   plumbing (output only).
 
-Return the exact Implementation state and matched report, its identities and
-scope, findings, unread files, excludes and their counts, and components outside
-promise scope. Plumbing findings may lead to proposed excludes or a proposal to
-design that behavior. Never write configuration, excludes, code or design, and
-never assign the design state Coherent to implementation. The native binary
-reads no skill and launches no model. Any operational, delegation or identity
-failure makes this run failed and writes nothing to the workspace store.
+This skill is standalone and requires no sibling skill folders. Never edit
+configuration, excludes, code, or design, and never assign the design state
+`Coherent` to implementation.

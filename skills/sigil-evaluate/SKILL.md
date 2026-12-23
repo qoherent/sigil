@@ -11,22 +11,23 @@ defects. Remain read-only and advisory; the caller owns changes and humans own
 unresolved design decisions.
 
 Start from computed claims when they are available. A delegated request may
-supply a frozen review bundle; use it and run no computation. For direct
-review, first run the review preparation of the sibling
-[computed evaluation](../sigil-compute-design/SKILL.md) skill for the review
-scope. It may write temporary files and the claims cache, never design
-sources. Read the bundle's compact view whole instead of the source files, and
-read only the prose your judgment needs, in one batch, through its verified
-byte ranges; the design review reference shows how. When computation is
-unavailable, review from the sources and say computed coverage is unavailable.
+supply a frozen review bundle (`.linked.review.md` + `.linked.review.json`);
+use it and run no computation. For direct review, when `sigilc` is available,
+first run a `sigilc session --mode design` pass for the review scope (dispatching
+any unread `task.prompt` files to stateless leaf interpreters, then committing
+accepted readings) to obtain the verified review bundle. It may write temporary
+files and the claims cache, never design sources. Read the bundle's compact view
+whole instead of the source files, and read only the prose your judgment needs,
+in one batch, through its verified byte ranges; the design review reference shows
+how. When computation is unavailable, review from the sources and say computed
+coverage is unavailable.
 
 Read [design review](references/design-review.md) before assessing the design.
-Use the sibling [understanding guidance](../sigil-understand/references/understanding.md)
-and its joint [normative reference](../sigil-understand/references/language/sigil-reference.md)
-and [grammar](../sigil-understand/references/language/sigil.ebnf) for Sigil 0.9.0
-meaning. Read relevant rules when resolving syntax, Tags, ownership, or links.
-The sibling bundle is required; do not replace missing authority with legacy
-bootstrap instructions. Neither a compiler nor network access is a prerequisite.
+Apply Sigil 0.9.0 semantics (`goal`, `interface`, `state`, `logic`,
+`constraints`, `decisions`, `cases`; Tag ownership and imports select vocabulary
+rather than runtime calls; use the `sigil-understand` skill when deep grammar or
+normative rule lookup is needed). Neither a compiler nor network access is a
+prerequisite.
 
 Read [mechanical validation](references/mechanical-validation.md) and use a
 verified compatible CLI for `check` and `fmt --check` when available. Keep

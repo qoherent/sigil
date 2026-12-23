@@ -38,17 +38,17 @@ reference failures, and relocation.
    attempts and reruns. A final correct file does not prove that a diagnostic drove
    the correction or that a fresh independent review occurred.
 
-Use these fixtures:
+Use these fixtures (each skill's eval fixtures live under its own `evals/` folder):
 
-- [Understanding](../../sigil-understand/evals/understanding-fixture.md): ownership,
+- `sigil-understand/evals/understanding-fixture.md`: ownership,
   selected multiword Tags, compactness, and interpretation boundaries.
-- [Design evaluation](../../sigil-evaluate/evals/design-review-fixture.md): sufficient
+- `sigil-evaluate/evals/design-review-fixture.md`: sufficient
   compact design, contradiction, ownership conflict, simplification and missing policy.
 - [Writing loop](writing-loop-fixture.md): corrections, unresolved choices, evidence
   retrieval, freshness, progress, and handoff. Its computed claims cases G–I
   cover computing each draft, capturing the review bundle, Tag corrections from
   undeclared names, stale computed evidence, and unavailable `sigilc`.
-- [Claims review comparison](../../sigil-evaluate/evals/claims-review-fixture.md):
+- `sigil-evaluate/evals/claims-review-fixture.md`:
   matched source-only and computed-claims reviews, with judge input usage and
   quality recorded per run.
 - [Mechanical validation](mechanical-validation-fixture.md): compatible CLI use,

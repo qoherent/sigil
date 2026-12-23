@@ -61,7 +61,10 @@ Deno.test("foundation validates relocated catalog and rejects broken dependencie
     const metadata = await Deno.readTextFile(metadataPath);
     await Deno.writeTextFile(
       metadataPath,
-      JSON.stringify({ sigilVersion: "0.9.0", requiredSkills: [] }),
+      JSON.stringify({
+        sigilVersion: "0.9.0",
+        requiredSkills: ["sigil-understand"],
+      }),
     );
     await rejects(() => validateFoundation(catalog), /Required skills/);
     await Deno.writeTextFile(metadataPath, metadata);
@@ -83,7 +86,10 @@ Deno.test("foundation validates relocated catalog and rejects broken dependencie
     const computeMetadata = await Deno.readTextFile(computeMetadataPath);
     await Deno.writeTextFile(
       computeMetadataPath,
-      JSON.stringify({ sigilVersion: "0.9.0", requiredSkills: [] }),
+      JSON.stringify({
+        sigilVersion: "0.9.0",
+        requiredSkills: ["sigil-egglog"],
+      }),
     );
     await rejects(() => validateFoundation(catalog), /Required skills/);
     await Deno.writeTextFile(computeMetadataPath, computeMetadata);
@@ -112,7 +118,7 @@ Deno.test("foundation validates relocated catalog and rejects broken dependencie
   }
 });
 
-Deno.test("alignment skill validates declared siblings and local links in a relocated catalog", async () => {
+Deno.test("alignment skill validates standalone and rejects cross-skill links in a relocated catalog", async () => {
   const catalog = await Deno.makeTempDir({
     prefix: "sigil alignment catalog 空 ",
   });
@@ -130,6 +136,14 @@ Deno.test("alignment skill validates declared siblings and local links in a relo
       () => validateFoundation(catalog),
       /Missing local reference: .*sigil-align/,
     );
+    await Deno.writeTextFile(
+      entry,
+      original + "\n[Cross-skill](../sigil-write/SKILL.md)\n",
+    );
+    await rejects(
+      () => validateFoundation(catalog),
+      /outside declared foundation dependencies/,
+    );
     await Deno.writeTextFile(entry, original);
 
     await Deno.rename(
@@ -138,20 +152,15 @@ Deno.test("alignment skill validates declared siblings and local links in a relo
     );
     await rejects(
       () => validateFoundation(catalog),
-      // join() emits the OS-native separator, so the regex accepts either.
-      /Missing foundation skill dependency: .*sigil-write[\\/]SKILL\.md/,
+      /Missing foundation skill/,
     );
   } finally {
     await Deno.remove(catalog, { recursive: true });
   }
 });
 
-Deno.test("computed alignment declares its composed loop dependencies and validates relocated metadata", async () => {
-  equal(FOUNDATION_SKILLS["sigil-compute-align"], [
-    "sigil-compute-design",
-    "sigil-understand",
-    "sigil-egglog",
-  ]);
+Deno.test("computed alignment is standalone with no cross-skill dependencies and validates relocated metadata", async () => {
+  equal(FOUNDATION_SKILLS["sigil-compute-align"], []);
   const catalog = await Deno.makeTempDir({
     prefix: "sigil computed alignment 空 ",
   });
@@ -164,7 +173,10 @@ Deno.test("computed alignment declares its composed loop dependencies and valida
         ["VERSION", "invalid", /Invalid artifact version/],
         [
           "compatibility.json",
-          JSON.stringify({ sigilVersion: "0.9.0", requiredSkills: [] }),
+          JSON.stringify({
+            sigilVersion: "0.9.0",
+            requiredSkills: ["sigil-compute-design"],
+          }),
           /Required skills/,
         ],
         [
@@ -203,6 +215,10 @@ Deno.test("computed alignment declares its composed loop dependencies and valida
       const [link, error] of [
         ["[Missing](references/absent.md)", /Missing local reference/],
         [
+          "[Cross-skill](../sigil-compute-design/SKILL.md)",
+          /outside declared foundation dependencies/,
+        ],
+        [
           "[Advisory](../sigil-align/SKILL.md)",
           /outside declared foundation dependencies/,
         ],
@@ -225,20 +241,10 @@ Deno.test("computed alignment declares its composed loop dependencies and valida
   }
 });
 
-Deno.test("review and writing depend on computation, which depends on neither", async () => {
-  equal(FOUNDATION_SKILLS["sigil-evaluate"], [
-    "sigil-understand",
-    "sigil-compute-design",
-  ]);
-  equal(FOUNDATION_SKILLS["sigil-write"], [
-    "sigil-understand",
-    "sigil-evaluate",
-    "sigil-compute-design",
-  ]);
-  equal(FOUNDATION_SKILLS["sigil-compute-design"], [
-    "sigil-understand",
-    "sigil-egglog",
-  ]);
+Deno.test("all seven foundation skills are decoupled with no cross-skill links", async () => {
+  for (const [name, deps] of Object.entries(FOUNDATION_SKILLS)) {
+    equal(deps, [], `${name} must declare no cross-skill dependencies`);
+  }
   const catalog = await Deno.makeTempDir({
     prefix: "sigil computed review 空 ",
   });
@@ -246,35 +252,24 @@ Deno.test("review and writing depend on computation, which depends on neither", 
     await copyTree(join(root, "skills"), catalog);
     await validateFoundation(catalog);
 
-    // Computation must not point back at its callers.
-    const compute = join(catalog, "sigil-compute-design/SKILL.md");
-    const original = await Deno.readTextFile(compute);
-    await Deno.writeTextFile(
-      compute,
-      original + "\n[Reviewer](../sigil-evaluate/SKILL.md)\n",
-    );
-    await rejects(
-      () => validateFoundation(catalog),
-      /outside declared foundation dependencies/,
-    );
-    await Deno.writeTextFile(compute, original);
-
-    // Review and writing both need the computed evaluation sibling and,
-    // through it, the claims dialect.
-    for (const missing of ["sigil-compute-design", "sigil-egglog"]) {
-      await Deno.rename(
-        join(catalog, missing),
-        join(catalog, `gone-${missing}`),
-      );
+    // No skill may point across sibling skill directories.
+    for (
+      const [skill, target] of [
+        ["sigil-compute-design", "../sigil-evaluate/SKILL.md"],
+        ["sigil-evaluate", "../sigil-compute-design/SKILL.md"],
+        ["sigil-write", "../sigil-understand/SKILL.md"],
+      ] as const
+    ) {
+      const entry = join(catalog, skill, "SKILL.md");
+      const original = await Deno.readTextFile(entry);
+      await Deno.writeTextFile(entry, original + `\n[Cross](${target})\n`);
       await rejects(
         () => validateFoundation(catalog),
-        /Missing foundation skill/,
+        /outside declared foundation dependencies/,
       );
-      await Deno.rename(
-        join(catalog, `gone-${missing}`),
-        join(catalog, missing),
-      );
+      await Deno.writeTextFile(entry, original);
     }
+
     await validateFoundation(catalog);
   } finally {
     await Deno.remove(catalog, { recursive: true });
