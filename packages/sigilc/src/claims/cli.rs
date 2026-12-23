@@ -4,8 +4,8 @@
 //! options. The external interpretation is an input the caller supplies and can
 //! supply again, which is what makes a run reproducible.
 use super::{
-    canon, context, dialect, findings, guidance, identity, link, memo, prepare, program, review,
-    vocabulary,
+    canon, context, dialect, findings, guidance, identity, link, memo, prepare, program, prompt,
+    review, vocabulary,
 };
 use crate::{
     basis::DesignBasis,
@@ -25,7 +25,7 @@ pub fn help() -> String {
     r#"sigilc — computed design validation
 
 Commands:
-  prepare --source PATH --out NEW_DIR [--root DIR] [--store DIR]
+  prepare --source PATH --out NEW_DIR [--refusals FILE] [--root DIR] [--store DIR]
   ingest --binding FILE --claims FILE|- [--claims-repeat FILE|-] [--root DIR] [--store DIR]
   check [--source PATH] [--root DIR] [--store DIR]
   extract-guidance [--implementation] --out DIR [--root DIR]
@@ -80,7 +80,7 @@ pub fn run(args: &[&str]) -> Output {
     let allowed: &[&str] = match command {
         // The store reaches prepare too: past interpretations live in it, and
         // prepare is what decides which units are still stale.
-        "prepare" => &["--source", "--out", "--root", "--store"],
+        "prepare" => &["--source", "--out", "--refusals", "--root", "--store"],
         "ingest" => &[
             "--binding",
             "--claims",
@@ -142,16 +142,26 @@ pub fn run(args: &[&str]) -> Output {
             // nothing. A stored reading whose grounding context moved is
             // re-checked here without a model call; the ones that still hold
             // have their recorded context refreshed.
+            let prior_refusals = match options.get("--refusals") {
+                Some(path) => {
+                    let bytes =
+                        crate::command::read(path, MAX_BINDING_BYTES).map_err(operational)?;
+                    prompt::parse_prior_refusals(&bytes).map_err(usage)?
+                }
+                None => Vec::new(),
+            };
             let split = memo::split(&request, &input, &store);
             let refreshed = memo::refresh(&store, &split).map_err(operational)?;
             let asked = prepare::presenting(&request, &split.stale);
-            let written = prepare::write(&asked, Path::new(&out)).map_err(operational)?;
+            let written = prepare::write_with_refusals(&asked, Path::new(&out), &prior_refusals)
+                .map_err(operational)?;
             let older = memo::older_entries(&store);
             json(
                 0,
                 &serde_json::json!({
                     "version": findings::REPORT_VERSION,
                     "binding": Path::new(&out).join("binding.json"),
+                    "prompt": Path::new(&out).join("prompt.md"),
                     "inputs": written,
                     "facets": asked.own_rows().count(),
                     "requestedUnits": split.stale.len(),

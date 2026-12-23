@@ -16,7 +16,7 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     fs,
     path::{Path, PathBuf},
 };
@@ -344,10 +344,39 @@ pub fn empty_output(out: &Path) -> Result<(), String> {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PreparedFile {
+    pub path: String,
+    pub dir: PathBuf,
+    pub prompt: PathBuf,
+    pub binding: PathBuf,
+    pub source: PathBuf,
+}
+
+#[derive(Debug, Default, Clone)]
+pub struct PrepareOptions {
+    pub components: BTreeSet<String>,
+    pub prior_refusals: BTreeMap<String, Vec<String>>,
+}
+
 pub fn write(requests: &[Request], out: &Path) -> Result<Vec<PathBuf>, String> {
+    Ok(
+        write_with_options(requests, out, &PrepareOptions::default())?
+            .into_iter()
+            .map(|entry| entry.dir)
+            .collect(),
+    )
+}
+
+pub fn write_with_options(
+    requests: &[Request],
+    out: &Path,
+    options: &PrepareOptions,
+) -> Result<Vec<PreparedFile>, String> {
     empty_output(out)?;
     fs::create_dir_all(out).map_err(|e| format!("{}: {e}", out.display()))?;
-    let mut directories = Vec::new();
+    let mut prepared = Vec::new();
     for request in requests {
         // Paths never become directory components. Hashing the normalized path
         // gives duplicate-content files distinct safe presentation directories.
@@ -360,13 +389,25 @@ pub fn write(requests: &[Request], out: &Path) -> Result<Vec<PathBuf>, String> {
             fs::write(directory.join(name), bytes)
                 .map_err(|e| format!("{}: {e}", directory.join(name).display()))
         };
+        let refusals = options
+            .prior_refusals
+            .get(&request.binding.path)
+            .map(Vec::as_slice)
+            .unwrap_or_default();
+        let prompt_text = super::prompt::render(request, &options.components, refusals);
         emit("binding.json", &json(&request.binding)?)?;
-        emit("request.json", &json(request)?)?;
+        emit("prompt.md", prompt_text.as_bytes())?;
         emit("source.txt", request.source.as_bytes())?;
         for document in guidance::BUNDLE {
             emit(document.name, document.text.as_bytes())?;
         }
-        directories.push(directory);
+        prepared.push(PreparedFile {
+            path: request.binding.path.clone(),
+            prompt: directory.join("prompt.md"),
+            binding: directory.join("binding.json"),
+            source: directory.join("source.txt"),
+            dir: directory,
+        });
     }
-    Ok(directories)
+    Ok(prepared)
 }

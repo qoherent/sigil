@@ -18,5 +18,6 @@ pub mod link;
 pub mod memo;
 pub mod prepare;
 pub mod program;
+pub mod prompt;
 pub mod review;
 pub mod vocabulary;

@@ -565,13 +565,23 @@ fn facet_row(input: &DesignInput, unit: &Unit, context: bool) -> Result<Option<F
     }))
 }
 
-/// Write the request, the binding and the guidance into a fresh directory.
+/// Write the prompt, request, binding and guidance into a fresh directory.
 ///
-/// The caller keeps this directory, produces claims from it independently, and
-/// passes the binding back to ingest. Refusing a non-empty destination keeps a
-/// stale binding from being silently paired with a new request.
+/// The caller keeps this directory, produces claims from `prompt.md`
+/// independently, and passes `binding.json` back to ingest. Refusing a
+/// non-empty destination keeps a stale binding from being silently paired with
+/// a new request.
 // @sigil implements packages/sigilc/claims.sigil::SigilComputedClaims::InterpretationRequest interface
 pub fn write(request: &Request, out: &Path) -> Result<Vec<PathBuf>, String> {
+    write_with_refusals(request, out, &[])
+}
+
+/// Same as [`write`], embedding verbatim prior refusals at the top of `prompt.md`.
+pub fn write_with_refusals(
+    request: &Request,
+    out: &Path,
+    prior_refusals: &[super::prompt::PriorRefusal],
+) -> Result<Vec<PathBuf>, String> {
     match std::fs::read_dir(out) {
         Ok(mut entries) => {
             if entries.next().is_some() {
@@ -595,6 +605,10 @@ pub fn write(request: &Request, out: &Path) -> Result<Vec<PathBuf>, String> {
         Ok(())
     };
     emit("binding.json", &json(&request.binding)?)?;
+    emit(
+        "prompt.md",
+        super::prompt::render(request, prior_refusals).as_bytes(),
+    )?;
     emit("request.json", &json(request)?)?;
     for doc in guidance::BUNDLE {
         emit(doc.name, doc.text.as_bytes())?;

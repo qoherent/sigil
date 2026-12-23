@@ -7,6 +7,7 @@ pub mod guidance;
 pub mod memo;
 pub mod prepare;
 pub mod program;
+pub mod prompt;
 pub mod report;
 pub mod selection;
 pub mod vocabulary;

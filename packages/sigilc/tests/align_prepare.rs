@@ -88,41 +88,179 @@ fn fresh_prepare_writes_standalone_file_units_with_qualified_design_claims() {
         .map(|e| e.unwrap().path())
         .collect();
     assert_eq!(dirs.len(), 2);
+    assert_eq!(summary["tasks"].as_array().unwrap().len(), 2);
     for dir in dirs {
         assert!(dir.is_dir());
-        let request: Value =
-            serde_json::from_slice(&fs::read(dir.join("request.json")).unwrap()).unwrap();
+        assert!(
+            !dir.join("request.json").exists(),
+            "bloated duplicated request.json must not be emitted for align prepare"
+        );
         let binding: Value =
             serde_json::from_slice(&fs::read(dir.join("binding.json")).unwrap()).unwrap();
-        assert_eq!(request["binding"], binding);
         let path = binding["path"].as_str().unwrap();
         assert_eq!(
             fs::read(dir.join("source.txt")).unwrap(),
             fs::read(ws.0.join(path)).unwrap()
         );
-        assert_eq!(
-            request["source"].as_str().unwrap().as_bytes(),
-            fs::read(dir.join("source.txt")).unwrap()
-        );
-        let names = request["names"].as_array().unwrap();
+        let prompt = fs::read_to_string(dir.join("prompt.md")).unwrap();
         assert!(
-            !names.is_empty(),
-            "empty names in {request}; selection={summary}"
+            !has_64_char_hex(&prompt),
+            "align prompt must not contain 64-char hex hashes:\n{prompt}"
         );
-        let results = names
-            .iter()
-            .find(|n| n["qualifiedLabel"] == "SearchService::search results")
-            .unwrap_or_else(|| panic!("missing qualified Tag: {names:?}"));
-        assert!(!results["claims"].as_array().unwrap().is_empty());
-        assert!(!results["facets"].as_array().unwrap().is_empty());
-        assert!(!results["digest"].as_str().unwrap().is_empty());
-        assert!(names.iter().all(|n| n["label"] != "Outside"));
+        assert!(!prompt.contains("membershipDigest"), "{prompt}");
+        assert!(prompt.contains("SearchService::search results"), "{prompt}");
+        assert!(
+            prompt.contains("SearchService provides SearchService::search results"),
+            "claims must render with human-readable qualifiedLabel names:\n{prompt}"
+        );
+        assert!(
+            prompt.contains("Return *search results* for *query*."),
+            "{prompt}"
+        );
+        // Facet prose must be deduplicated: appears ONCE per component, not repeated per Tag!
+        assert_eq!(
+            prompt
+                .matches("Return *search results* for *query*.")
+                .count(),
+            1,
+            "facet prose must not be duplicated per Tag:\n{prompt}"
+        );
+        assert!(!prompt.contains("Outside"), "{prompt}");
+        assert!(
+            prompt.contains(&fs::read_to_string(ws.0.join(path)).unwrap()),
+            "self-contained prompt.md must include target source"
+        );
         for name in ["rows.md", "examples.md", "rejected.md"] {
             assert!(dir.join(name).is_file());
         }
         let guidance = fs::read_to_string(dir.join("rows.md")).unwrap();
         assert!(guidance.contains("unmapped") && guidance.contains("whole file"));
     }
+}
+
+fn has_64_char_hex(text: &str) -> bool {
+    let mut run = 0usize;
+    for b in text.bytes() {
+        if b.is_ascii_hexdigit() {
+            run += 1;
+            if run >= 64 {
+                return true;
+            }
+        } else {
+            run = 0;
+        }
+    }
+    false
+}
+
+#[test]
+fn align_prompt_deduplicates_ranks_relevant_components_and_supports_scoping() {
+    let ws = Workspace::new();
+    let mut config: Value = serde_json::from_str(support::CONFIG).unwrap();
+    config["tools"] = json!({"sigilc":{"implementation":{"dirs":["src"]}}});
+    ws.write(".sigil/config.json", config.to_string().as_bytes());
+
+    // Build a 12-component workspace with multiple Tags per Facet to verify
+    // deduplication, relevance ordering, --components, --file, and compact size.
+    for i in 0..12 {
+        let name = if i == 7 {
+            "BillingLedger".to_string()
+        } else {
+            format!("Service{i:02}")
+        };
+        let mut sigil = format!(
+            "component {name} {{\n  goal {{\n    Deliver *{name} core*.\n  }}\n  interface {{\n"
+        );
+        for j in 0..8 {
+            sigil.push_str(&format!(
+                "    Handle *{name} item {j}* with *{name} input {j}* and *{name} output {j}*.\n\n"
+            ));
+        }
+        sigil.push_str("  }\n}\n");
+        ws.write(&format!("design/{name}.sigil"), sigil.as_bytes());
+    }
+    ws.write(
+        "src/billing_ledger.rs",
+        b"pub fn post_billing_ledger_entry() -> bool { true }\n",
+    );
+    ws.write("src/other.rs", b"pub fn unrelated_helper() {}\n");
+
+    // 1. Default prepare: relevant component BillingLedger appears FIRST,
+    //    zero hex hashes, and total prompt size fits easily inside 16K-32K context.
+    let out = ws.0.join("prep-default");
+    let (code, summary, error) = prepare(&ws, &out);
+    assert_eq!(code, 0, "{summary} {error}");
+    assert_eq!(summary["requestedUnits"], 2);
+    let billing_task = summary["tasks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["path"] == "src/billing_ledger.rs")
+        .unwrap();
+    let prompt = fs::read_to_string(billing_task["prompt"].as_str().unwrap()).unwrap();
+    assert!(!has_64_char_hex(&prompt));
+    assert!(
+        prompt.len() < 40_000,
+        "deduplicated 12-component prompt should stay compact (<40KB), got {} bytes",
+        prompt.len()
+    );
+    let billing_pos = prompt.find("### `BillingLedger`").unwrap();
+    let other_pos = prompt.find("### `Service00`").unwrap();
+    assert!(
+        billing_pos < other_pos,
+        "BillingLedger must be ranked ahead of unrelated Service00 for src/billing_ledger.rs"
+    );
+    assert_eq!(
+        prompt.matches("Handle *BillingLedger item 0*").count(),
+        1,
+        "each Facet must appear exactly once even when mentioning 3 Tags"
+    );
+
+    // 2. Scoped --components + --file + --refusals:
+    let refusals_path = ws.0.join("refusals.json");
+    fs::write(
+        &refusals_path,
+        json!([{"path": "src/billing_ledger.rs", "reason": "unknown design name Ghost"}])
+            .to_string(),
+    )
+    .unwrap();
+    let scoped_out = ws.0.join("prep-scoped");
+    let (code, scoped, error) = run(&[
+        "align",
+        "prepare",
+        "--root",
+        ws.0.to_str().unwrap(),
+        "--out",
+        scoped_out.to_str().unwrap(),
+        "--file",
+        "src/billing_ledger.rs",
+        "--components",
+        "BillingLedger",
+        "--refusals",
+        refusals_path.to_str().unwrap(),
+    ]);
+    assert_eq!(code, 0, "{scoped} {error}");
+    assert_eq!(scoped["requestedUnits"], 1);
+    let scoped_prompt = fs::read_to_string(scoped["tasks"][0]["prompt"].as_str().unwrap()).unwrap();
+    assert!(scoped_prompt.contains("unknown design name Ghost"));
+    assert!(scoped_prompt.contains("### `BillingLedger`"));
+    assert!(scoped_prompt.contains("Other in-scope component names (index only)"));
+    assert!(!scoped_prompt.contains("Handle *Service00 item 0*"));
+    assert!(scoped_prompt.len() < prompt.len());
+
+    // 3. Unknown --components is a usage error (exit 2).
+    let bad_out = ws.0.join("prep-bad");
+    let (code, _, error) = run(&[
+        "align",
+        "prepare",
+        "--root",
+        ws.0.to_str().unwrap(),
+        "--out",
+        bad_out.to_str().unwrap(),
+        "--components",
+        "NoSuchComponent",
+    ]);
+    assert_eq!(code, 2, "{error}");
 }
 
 #[test]
