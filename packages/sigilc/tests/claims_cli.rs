@@ -633,6 +633,7 @@ fn the_merged_compiler_exposes_design_commands_without_retired_worlds() {
     let help = String::from_utf8_lossy(&output.stdout);
     assert!(help.starts_with("sigilc"));
     for command in [
+        "session start",
         "align prepare --out",
         "prepare --source",
         "ingest --binding",

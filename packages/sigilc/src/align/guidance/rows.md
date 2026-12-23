@@ -1,7 +1,8 @@
 # Read the whole file in code terms
 
-Read `request.json`, `source.txt` and the three guidance documents in this
-directory. Everything needed to answer this file is here. The source is the
+Read `prompt.md` in this directory (which carries the whole file, deduplicated
+design contracts, and these rules); `source.txt` holds the exact raw bytes.
+Everything needed to answer this file is here. The source is the
 whole file, including helpers, state, initialization and tests. Do not read
 other code files or design sources. Return data rows only, with quoted string
 atoms, in `result.egg`. Never return rules, declarations, tool identities or

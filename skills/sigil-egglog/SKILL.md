@@ -10,9 +10,10 @@ Teach the egglog/datalog language this repository pins. Hosts inject this file f
 For a design claims interpreter, read the [design dialect](references/dialect.md).
 For a whole-file implementation interpreter, read only the
 [code dialect](references/code-dialect.md); it uses prepared code guidance
-without loading design-row instructions. The prepared request's guidance is the
-binding row specification; this skill is language background, and
-`sigil-understand` is the design-language authority.
+without loading design-row instructions. Prepared `prompt.md` files from
+`sigilc prepare`, `sigilc align prepare`, and `sigilc session` are already
+self-contained and do not require loading this skill into leaf interpreters;
+use this skill for dialect reference or when authoring/reviewing `.egg` laws.
 
 For authoring or reviewing repo `.egg` laws, read the [language reference](references/language.md). Examples are in-bundle excerpts named to the law programs; do not follow checkout paths.
 

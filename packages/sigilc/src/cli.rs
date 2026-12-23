@@ -5,11 +5,14 @@ use std::path::Path;
 pub fn help() -> String {
     crate::claims::cli::help().replace(
         "Commands:\n",
-        "Commands:\n  align check [--root DIR] [--store DIR]\n  align prepare --out NEW_DIR [--root DIR] [--store DIR]\n  align ingest --binding FILE --claims FILE [--root DIR] [--store DIR]\n  tree [--source PATH] [--diff] [--root DIR] [--store DIR]\n  clean [--root DIR] [--store DIR]\n",
+        "Commands:\n  session start --mode design|align --run NEW_DIR [--root DIR] [--source PATH ...] [--components A,B]\n  session step --run DIR [--failed TASK_ID=REASON ...]\n  session commit --run DIR\n  session status --run DIR\n  align check [--root DIR] [--store DIR]\n  align prepare --out NEW_DIR [--file PATH ...] [--components A,B] [--refusals FILE] [--root DIR] [--store DIR]\n  align ingest --binding FILE --claims FILE [--root DIR] [--store DIR]\n  tree [--source PATH] [--diff] [--root DIR] [--store DIR]\n  clean [--root DIR] [--store DIR]\n",
     )
 }
 
 pub fn run(args: &[&str]) -> Output {
+    if args.first() == Some(&"session") {
+        return crate::session::run(&args[1..]);
+    }
     if args.first() == Some(&"align") {
         return crate::align::cli::run(&args[1..]);
     }

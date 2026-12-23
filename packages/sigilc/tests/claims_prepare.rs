@@ -277,8 +277,82 @@ fn the_prepared_directory_carries_the_guidance_the_interpreter_needs() {
             doc.name
         );
     }
-    assert_eq!(written.len(), guidance::BUNDLE.len() + 2);
+    assert_eq!(written.len(), guidance::BUNDLE.len() + 3);
+    assert!(out.join("prompt.md").is_file());
     fs::remove_dir_all(&out).unwrap();
+}
+
+fn has_64_char_hex(text: &str) -> bool {
+    let mut run = 0usize;
+    for b in text.bytes() {
+        if b.is_ascii_hexdigit() {
+            run += 1;
+            if run >= 64 {
+                return true;
+            }
+        } else {
+            run = 0;
+        }
+    }
+    false
+}
+
+#[test]
+fn design_prompt_is_compact_self_contained_and_free_of_hex_ids() {
+    let input = shared_input();
+    let request = support::project(&input, CONSUMER).unwrap();
+    let out = out_dir("compact-prompt");
+    let refusals = vec![sigilc::claims::prompt::PriorRefusal {
+        handles: vec!["#1".into()],
+        section: "goal".into(),
+        row: "(claim \"#1\" \"Consumer\" \"uses\" \"Ghost\" \"required\" \"true\")".into(),
+        reason: "Ghost is not on this Facet's names list".into(),
+    }];
+    prepare::write_with_refusals(&request, &out, &refusals).unwrap();
+
+    let prompt = fs::read_to_string(out.join("prompt.md")).unwrap();
+    assert!(
+        !has_64_char_hex(&prompt),
+        "prompt must not leak 64-char hex hashes:\n{prompt}"
+    );
+    assert!(
+        !prompt.contains("\"entities\""),
+        "prompt must not embed entities JSON"
+    );
+    assert!(
+        !prompt.contains("\"binding\""),
+        "prompt must not embed binding JSON"
+    );
+    assert!(prompt.contains("; source: consumer.sigil"), "{prompt}");
+    assert!(prompt.contains("#1 ["), "{prompt}");
+    assert!(prompt.contains("names: ["), "{prompt}");
+    assert!(prompt.contains("Read-only context"), "{prompt}");
+    assert!(prompt.contains("Prior refusals"), "{prompt}");
+    assert!(
+        prompt.contains("Ghost is not on this Facet's names list"),
+        "{prompt}"
+    );
+    // Every accepted relation from compiled vocabulary is present inline.
+    for rel in [
+        "provides",
+        "requires",
+        "owns",
+        "dependsOn",
+        "excludes",
+        "to",
+    ] {
+        assert!(prompt.contains(rel), "missing inline relation {rel}");
+    }
+
+    // Re-rendering twice is deterministic.
+    let second = out_dir("compact-prompt-2");
+    prepare::write_with_refusals(&request, &second, &refusals).unwrap();
+    assert_eq!(
+        fs::read(out.join("prompt.md")).unwrap(),
+        fs::read(second.join("prompt.md")).unwrap()
+    );
+    fs::remove_dir_all(&out).unwrap();
+    fs::remove_dir_all(&second).unwrap();
 }
 
 #[test]

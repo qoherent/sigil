@@ -7,10 +7,9 @@ description: Review and repair implementation of a selected Sigil 0.9 Component 
 
 Start with one Component selected explicitly or unambiguously by the task and
 its accepted Sigil source. If the target or accepted contract cannot be
-identified, obtain that identity before assessing alignment. Read the sibling
-[understanding skill](../sigil-understand/SKILL.md) and its
-[interpretation guidance](../sigil-understand/references/understanding.md) for
-contract meaning. Read the
+identified, obtain that identity before assessing alignment. Apply Sigil 0.9.0
+contract semantics (consult `sigil-understand` when deep language rules are
+needed). Read the
 [current-code compatibility review](references/implementation-evaluation.md) and
 [alignment loop](references/alignment-loop.md) before editing code.
 
@@ -23,20 +22,19 @@ defects settled by the accepted contract, add focused tests for changed
 behavior, run relevant checks, and reassess without a separate approval step.
 Repeat the read-only assessment for changed paths when delegation is available.
 
-Use contract, code, and test evidence for this advisory skill. Explicit computed
-implementation checks belong to `sigil-compute-align`, which owns the
-`sigilc align` loop.
+Use contract, code, and test evidence (plus any computed `.align.json` report
+when present) for this advisory skill. Explicit computed implementation checks
+belong to `sigil-compute-align` (`sigilc session --mode align`).
 
 Only a consequential contract choice not settled by accepted intent belongs to
 the user. Finish independent code work, present the smallest choice and its
 trade-offs, and preserve source identities for resumption. On return, reread
 current sources before using the answer. Route an authorized contract revision
-through [sigil-write](../sigil-write/SKILL.md), including its independent
-[sigil-evaluate](../sigil-evaluate/SKILL.md) design review, then reassess the
-implementation. The evaluator itself remains read-only and design-only. That
-review computes the design with `sigilc` when it can; when it cannot, it
-continues from the sources and reports computed coverage as unavailable, which
-does not block alignment.
+through `sigil-write`, including its independent `sigil-evaluate` design review,
+then reassess the implementation. The evaluator itself remains read-only and
+design-only. That review computes the design with `sigilc` when it can; when it
+cannot, it continues from the sources and reports computed coverage as
+unavailable, which does not block alignment.
 
 Return the reviewed Component and evidence scope, code changes, resolved and
 remaining findings, checks actually run and their results, and specific coverage

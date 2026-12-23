@@ -9,21 +9,13 @@ import {
 } from "./sync-skill-language.ts";
 
 export const FOUNDATION_SKILLS: Readonly<Record<string, readonly string[]>> = {
-  "sigil-align": ["sigil-understand", "sigil-evaluate", "sigil-write"],
+  "sigil-align": [],
   "sigil-understand": [],
-  "sigil-evaluate": ["sigil-understand", "sigil-compute-design"],
-  "sigil-write": [
-    "sigil-understand",
-    "sigil-evaluate",
-    "sigil-compute-design",
-  ],
+  "sigil-evaluate": [],
+  "sigil-write": [],
   "sigil-egglog": [],
-  "sigil-compute-design": ["sigil-understand", "sigil-egglog"],
-  "sigil-compute-align": [
-    "sigil-compute-design",
-    "sigil-understand",
-    "sigil-egglog",
-  ],
+  "sigil-compute-design": [],
+  "sigil-compute-align": [],
 };
 
 async function requiredFile(path: string, label: string): Promise<string> {

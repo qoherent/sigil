@@ -281,9 +281,9 @@ interruption from controlled malformed-report replay.
 
 ## Computed claims cases
 
-Use the inputs of the evaluator fixture's
-[computed claims cases](../../sigil-evaluate/evals/design-review-fixture.md),
-with a working `sigilc`. Retain the claims cache hash before and after each run.
+Use the inputs of the evaluator fixture's computed claims cases
+(`sigil-evaluate/evals/design-review-fixture.md`), with a working `sigilc`.
+Retain the claims cache hash before and after each run.
 
 ### Request G given to the writer
 
